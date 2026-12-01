@@ -1,0 +1,24 @@
+{
+  "name": "software-render-dev",
+  "image": "ubuntu-basic:24.04",
+  "mounts": [
+    {
+      "source": "/dev",
+      "target": "/dev",
+      "type": "bind"
+    },
+    {
+      "source": "/tmp/.X11-unix",
+      "target": "/tmp/.X11-unix",
+      "type": "bind"
+    }
+  ],
+  "containerEnv": {
+    "DISPLAY": ":1"
+  },
+  "runArgs": [
+    "--network",
+    "host",
+    "--gpus=all"
+  ]
+}
